@@ -8,6 +8,19 @@ from `main`, so it can no longer be installed with
 `hermes skills install official/productivity/notion`. This repository keeps that skill
 alive as a normal, installable skill.
 
+## Why it exists
+
+Notion's official MCP server is only available to **workspace members** — their docs say
+so directly: *"Only workspace members can connect Notion MCP."* Guests are free but cannot
+connect it, and member seats are billed per member (roughly **$20 per member per month** on
+the Business tier). For a student who is a guest in someone else's workspace, or who cannot
+pay for a seat, that rules the MCP out entirely.
+
+This skill takes the other road: the Notion **REST API with an internal integration token**
+(plus the `ntn` CLI when installed). No OAuth client, no seat upgrade, works on a free plan
+— you create one integration and share the pages and databases it may touch with it.
+Trade-offs are listed in the `Why this skill exists` section of `SKILL.md`.
+
 ## Attribution
 
 | | |

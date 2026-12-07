@@ -27,6 +27,32 @@ Talk to Notion two ways. Same integration token works for both — pick by what'
 ◆ **`ntn` CLI** — Notion's official CLI. Shorter syntax, one-line file uploads, required for Workers. macOS + Linux only as of May 2026 (Windows support "coming soon"). **Default when installed.**
 ◆ **HTTP + curl** — works everywhere including Windows. **Default fallback** when `ntn` isn't installed.
 
+## Why this skill exists (and when the MCP is not an option)
+
+Notion ships an official MCP server, and for many people it is the better path: OAuth in one click, no token to manage. It is not always available, and that is exactly why this skill exists.
+
+- Notion's documentation states it plainly: **"Only workspace members can connect Notion MCP."**
+- **Guests cannot use it.** Guests are free of charge, but they only reach the individual pages they are invited to — and they cannot connect the MCP.
+- A **member seat is billed per member**, roughly **$20 per member per month** on Notion's Business tier (Plus is cheaper; a one-member Plus workspace is free for students and educators).
+
+So if you are a guest in someone else's workspace, or you work in a shared workspace whose billing you do not control, buying a paid member seat just to reach your own notes is a bad trade. For a student it usually is not a trade at all — it is simply unaffordable.
+
+This skill is the alternative. It talks to the Notion **REST API through an internal integration token** (and, when installed, the `ntn` CLI). No MCP, no OAuth client registration, no seat upgrade:
+
+1. Create one internal integration in Notion.
+2. Share the pages and databases it may see with that integration.
+3. Authenticate with the token and work through the API.
+
+It runs on a free plan and on workspaces where you are only a guest with access to specific pages.
+
+Trade-offs, so you can pick honestly:
+
+- You must create the integration and explicitly share each page or database with it. The MCP replaces that with an OAuth grant.
+- Anything not shared with the integration stays invisible. That is a feature (narrow scope) and a chore (you must remember to share new pages).
+- The API is rate limited to roughly three requests per second and has no realtime sync.
+
+**Use the MCP when you have a member seat. Use this skill when you do not.**
+
 ## Setup
 
 ### 1. Get an integration token (required for both paths)
